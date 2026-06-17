@@ -25,38 +25,151 @@ st.set_page_config(
 )
 
 st.markdown("""
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-    .stApp { background-color: #0f1117; }
+    :root {
+        --ink: #EDE9E0;
+        --ink-dim: #9C9588;
+        --ground: #15140F;
+        --panel: #1C1B15;
+        --panel-line: #33312540;
+        --signal: #E8A33D;
+        --signal-dim: #5C4A26;
+        --good: #6FA98B;
+        --warn: #E8A33D;
+        --bad: #C7654A;
+    }
+
+    .stApp { background-color: var(--ground); }
+    [data-testid="stAppViewContainer"] * { font-family: 'Inter', sans-serif; }
+
     [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #1a1f2e 0%, #141824 100%);
-        border-right: 1px solid #2d3748;
+        background: var(--ground);
+        border-right: 1px solid var(--panel-line);
     }
+    [data-testid="stSidebar"] > div { padding-top: 1rem; }
+
+    h1, h2, h3 { font-family: 'Fraunces', serif !important; color: var(--ink) !important; letter-spacing: -0.01em; }
+
+    .hireiq-mark {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        color: var(--signal);
+        text-transform: uppercase;
+    }
+
+    .qtag {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--ink-dim);
+        letter-spacing: 0.08em;
+        border: 1px solid var(--panel-line);
+        border-radius: 999px;
+        padding: 3px 12px;
+        display: inline-block;
+    }
+
     .question-card {
-        background: #1a1f2e;
-        border: 1px solid #2d3748;
-        border-left: 4px solid #F59E0B;
-        border-radius: 12px;
-        padding: 16px 20px;
-        margin: 12px 0;
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+        border-left: 2px solid var(--signal);
+        border-radius: 4px;
+        padding: 22px 24px;
+        margin: 14px 0 18px;
     }
+    .question-card .qkicker {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        color: var(--signal);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        display: block;
+    }
+    .question-card p.qtext {
+        font-family: 'Fraunces', serif;
+        font-size: 1.3rem;
+        font-weight: 400;
+        color: var(--ink);
+        line-height: 1.45;
+        margin: 0;
+    }
+
     .stButton > button {
-        background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
-        color: white;
+        background: var(--signal);
+        color: #15140F;
         border: none;
-        border-radius: 8px;
-        padding: 8px 24px;
+        border-radius: 4px;
+        padding: 10px 24px;
         font-weight: 600;
+        font-family: 'Inter', sans-serif;
         width: 100%;
+        transition: opacity 0.15s ease;
     }
-    .stTextArea textarea {
-        background: #1a1f2e;
-        border: 1px solid #4a5568;
-        color: #e2e8f0;
-        border-radius: 8px;
+    .stButton > button:hover { opacity: 0.85; }
+    .stButton > button:disabled { background: var(--panel-line); color: var(--ink-dim); }
+
+    .stTextArea textarea, .stTextInput input {
+        background: var(--panel) !important;
+        border: 1px solid var(--panel-line) !important;
+        color: var(--ink) !important;
+        border-radius: 4px !important;
+        font-family: 'Inter', sans-serif !important;
     }
-    .strength { color: #10B981; }
-    .improvement { color: #F59E0B; }
-    .ideal { color: #60A5FA; }
+
+    [data-testid="stRadio"] label, [data-testid="stRadio"] p { color: var(--ink) !important; }
+
+    [data-testid="stSelectbox"] label { color: var(--ink-dim) !important; }
+
+    .feature-card {
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+        border-radius: 4px;
+        padding: 24px 20px;
+        height: 100%;
+    }
+    .feature-card .ficon {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        color: var(--signal);
+        letter-spacing: 0.1em;
+        margin-bottom: 10px;
+        display: block;
+    }
+    .feature-card h4 { font-size: 1.05rem !important; margin: 0 0 4px !important; }
+    .feature-card p { color: var(--ink-dim); font-size: 0.85rem; margin: 0; }
+
+    .stat-block {
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+        border-radius: 4px;
+        padding: 18px;
+        text-align: center;
+    }
+    .stat-block .num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 500; }
+    .stat-block .lab {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-dim);
+        margin-top: 4px;
+    }
+
+    .strength { color: var(--good); }
+    .improvement { color: var(--warn); }
+    .ideal { color: #7FA9C7; }
+
+    [data-testid="stExpander"] {
+        background: var(--panel);
+        border: 1px solid var(--panel-line) !important;
+        border-radius: 4px !important;
+    }
+
+    hr { border-color: var(--panel-line) !important; }
+
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
 </style>
@@ -89,9 +202,9 @@ groq_client = Groq(
 )
 
 question_prompt = ChatPromptTemplate.from_template("""
-You are an expert technical interviewer. Based on the job description below, generate exactly 5 interview questions.
-Mix of: 2 technical questions, 2 situational/behavioural questions, 1 role-specific question.
-Format as a numbered list (1. 2. 3. 4. 5.) with just the questions, no explanations.
+You are an expert technical interviewer. Based on the job description below, generate exactly {num_questions} interview questions.
+Mix technical questions, situational/behavioural questions, and role-specific questions in a sensible proportion for that count.
+Format as a numbered list (1. 2. 3. ...) with just the questions, no explanations.
 
 Job Description:
 {job_description}
@@ -287,21 +400,21 @@ def voice_input_component():
 # ─── SIDEBAR ───
 with st.sidebar:
     st.markdown("""
-        <div style='text-align:center; padding: 20px 0 10px;'>
-            <span style='font-size:3rem'>🎯</span>
-            <h2 style='color:#F59E0B; margin:8px 0 4px;'>HireIQ</h2>
-            <p style='color:#718096; font-size:0.85rem;'>AI Interview Coach</p>
+        <div style='padding: 4px 4px 18px;'>
+            <span class='hireiq-mark'>◆ Interview Prep</span>
+            <h2 style='margin:6px 0 2px; font-size:1.7rem;'>HireIQ</h2>
+            <p style='color:#9C9588; font-size:0.85rem; margin:0;'>Practice against the role, not a generic question bank.</p>
         </div>
-        <hr style='border-color:#2d3748; margin-bottom:20px'>
+        <hr>
     """, unsafe_allow_html=True)
 
     if st.session_state.stage != "input":
         total_q = len(st.session_state.questions)
         progress = st.session_state.current_q / total_q if total_q > 0 else 0
-        st.markdown("#### 📊 Progress")
+        st.markdown("<span class='hireiq-mark'>Session</span>", unsafe_allow_html=True)
         st.progress(progress)
         st.markdown(
-            f"<p style='color:#a0aec0; font-size:0.85rem'>Question {min(st.session_state.current_q + 1, total_q)} of {total_q}</p>",
+            f"<p style='color:#9C9588; font-size:0.85rem; font-family:IBM Plex Mono, monospace;'>{min(st.session_state.current_q + 1, total_q):02d} / {total_q:02d}</p>",
             unsafe_allow_html=True
         )
 
@@ -314,24 +427,29 @@ with st.sidebar:
                 pass
         if scores:
             avg = sum(scores) / len(scores)
-            color = "#10B981" if avg >= 7 else "#F59E0B" if avg >= 5 else "#EF4444"
-            st.markdown("#### 🏆 Your Score")
-            st.markdown(f"<h2 style='color:{color}; text-align:center'>{avg:.1f}/10</h2>", unsafe_allow_html=True)
+            color = "var(--good)" if avg >= 7 else "var(--warn)" if avg >= 5 else "var(--bad)"
+            st.markdown("<span class='hireiq-mark'>Result</span>", unsafe_allow_html=True)
+            st.markdown(f"<h2 style='color:{color}; margin-top:4px;'>{avg:.1f} / 10</h2>", unsafe_allow_html=True)
 
-    st.markdown("<hr style='border-color:#2d3748'>", unsafe_allow_html=True)
-    st.markdown("#### ⚙️ How it works")
-    for icon, step in [
-        ("📋", "Paste job description"),
-        ("🤖", "AI generates 5 questions"),
-        ("🎤", "Answer by voice or typing"),
-        ("📊", "Get scored with feedback"),
-        ("💡", "Review ideal answers"),
-    ]:
-        st.markdown(f"<p style='color:#a0aec0; font-size:0.85rem; margin:4px 0'>{icon} {step}</p>", unsafe_allow_html=True)
+    st.markdown("<hr>", unsafe_allow_html=True)
+    st.markdown("<span class='hireiq-mark'>How it works</span>", unsafe_allow_html=True)
+    st.markdown("<div style='margin-top:10px;'></div>", unsafe_allow_html=True)
+    for n, step in enumerate([
+        "Paste the job description",
+        "Choose how many questions",
+        "Answer by voice or typing",
+        "Get scored with feedback",
+        "Review the ideal answer",
+    ], start=1):
+        st.markdown(
+            f"<p style='color:#9C9588; font-size:0.85rem; margin:6px 0; font-family:Inter;'>"
+            f"<span style='font-family:IBM Plex Mono, monospace; color:#E8A33D;'>{n:02d}</span> &nbsp; {step}</p>",
+            unsafe_allow_html=True
+        )
 
     if st.session_state.stage != "input":
-        st.markdown("<hr style='border-color:#2d3748'>", unsafe_allow_html=True)
-        if st.button("🔄 Start Over"):
+        st.markdown("<hr>", unsafe_allow_html=True)
+        if st.button("↺ Start Over"):
             st.session_state.questions = []
             st.session_state.evaluations = []
             st.session_state.job_desc = ""
@@ -353,41 +471,54 @@ with st.sidebar:
 # ─── STAGE 1: JOB DESCRIPTION INPUT ───
 if st.session_state.stage == "input":
     st.markdown("""
-        <div style='text-align:center; padding: 40px 20px 20px;'>
-            <div style='font-size:4rem'>🎯</div>
-            <h1 style='font-size:2.5rem; font-weight:700; background:linear-gradient(135deg,#F59E0B,#EF4444);
-                -webkit-background-clip:text; -webkit-text-fill-color:transparent;'>HireIQ</h1>
-            <p style='color:#718096'>Your personal AI interview coach.</p>
+        <div style='padding: 36px 0 8px;'>
+            <span class='hireiq-mark'>◆ Interview Prep</span>
+            <h1 style='font-size:3rem; margin:10px 0 6px;'>Rehearse the room<br>before you're in it.</h1>
+            <p style='color:#9C9588; font-size:1.05rem; max-width:560px;'>Drop in a job description. HireIQ builds a question set around that exact role, then scores every answer like a real panel would.</p>
         </div>
     """, unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
-    for col, (icon, title, desc) in zip([col1, col2, col3], [
-        ("🤖", "AI Questions", "Role-specific questions from any job description"),
-        ("🎤", "Voice Input", "Speak your answers like a real interview"),
-        ("📊", "Instant Scoring", "Score out of 10 with detailed feedback")
+    for col, (tag, title, desc) in zip([col1, col2, col3], [
+        ("01", "Role-aware questions", "Generated from the job description, not a generic bank"),
+        ("02", "Voice or text", "Speak your answer like a real interview, or type it"),
+        ("03", "Scored feedback", "Out of ten, with what to fix and what a strong answer sounds like")
     ]):
         with col:
             st.markdown(f"""
-                <div style='background:#1a1f2e; border:1px solid #2d3748; border-radius:12px;
-                    padding:20px; text-align:center; margin-bottom:20px'>
-                    <div style='font-size:2rem'>{icon}</div>
-                    <h4 style='color:#e2e8f0; margin:8px 0 4px'>{title}</h4>
-                    <p style='color:#718096; font-size:0.85rem'>{desc}</p>
+                <div class='feature-card'>
+                    <span class='ficon'>{tag}</span>
+                    <h4>{title}</h4>
+                    <p>{desc}</p>
                 </div>""", unsafe_allow_html=True)
 
-    st.markdown("#### 📋 Paste Job Description")
+    st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
+    st.markdown("<span class='hireiq-mark'>Job description</span>", unsafe_allow_html=True)
     job_desc = st.text_area(
         "Job description",
-        placeholder="Paste the full job description here...",
-        height=200,
+        placeholder="Paste the full job description here — title, responsibilities, requirements...",
+        height=190,
         label_visibility="collapsed"
     )
 
-    if st.button("🚀 Generate Interview Questions"):
+    col_a, col_b = st.columns([1, 2])
+    with col_a:
+        num_questions = st.selectbox(
+            "Number of questions",
+            options=[3, 5, 7, 10,15,20,25,30,35,40,45,50],
+            index=1,
+            format_func=lambda n: f"{n}"
+        )
+    with col_b:
+        st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
+
+    if st.button("Generate Interview →"):
         if job_desc.strip():
-            with st.spinner("Generating your personalized interview questions..."):
-                raw = question_chain.invoke({"job_description": job_desc})
+            with st.spinner("Reading the role and drafting your questions..."):
+                raw = question_chain.invoke({
+                    "job_description": job_desc,
+                    "num_questions": num_questions
+                })
                 questions = parse_questions(raw)
                 if questions:
                     st.session_state.questions = questions
@@ -397,7 +528,7 @@ if st.session_state.stage == "input":
                     st.session_state.stage = "interview"
                     st.rerun()
         else:
-            st.warning("Please paste a job description first!")
+            st.warning("Paste a job description first.")
 
 
 # ─── STAGE 2: INTERVIEW ───
@@ -407,11 +538,21 @@ elif st.session_state.stage == "interview":
     total = len(questions)
 
     if q_idx < total:
-        st.markdown(f"<h2 style='color:#e2e8f0'>Question {q_idx + 1} of {total}</h2>", unsafe_allow_html=True)
+        st.markdown(
+            f"<span class='qtag'>QUESTION {q_idx + 1:02d} / {total:02d}</span>",
+            unsafe_allow_html=True
+        )
 
         clean_q = questions[q_idx].replace('"', '').replace("'", "")
 
-        if st.button("🔊 Read Question Aloud"):
+        st.markdown(f"""
+            <div class='question-card'>
+                <span class='qkicker'>Interviewer asks</span>
+                <p class='qtext'>{questions[q_idx]}</p>
+            </div>
+        """, unsafe_allow_html=True)
+
+        if st.button("🔊 Read aloud"):
             st.markdown(f"""
                 <script>
                     var msg = new SpeechSynthesisUtterance("{clean_q}");
@@ -419,14 +560,6 @@ elif st.session_state.stage == "interview":
                     window.speechSynthesis.speak(msg);
                 </script>
             """, unsafe_allow_html=True)
-
-        st.markdown(f"""
-            <div class='question-card'>
-                <p style='color:#F59E0B; font-size:0.8rem; margin-bottom:8px;
-                    text-transform:uppercase; letter-spacing:0.05em'>Interview Question</p>
-                <p style='color:#e2e8f0; font-size:1.1rem; margin:0'>{questions[q_idx]}</p>
-            </div>
-        """, unsafe_allow_html=True)
 
         input_mode = st.radio(
             "Answer mode:",
@@ -528,33 +661,33 @@ elif st.session_state.stage == "results":
             scores.append(0)
 
     avg = sum(scores) / len(scores) if scores else 0
-    color = "#10B981" if avg >= 7 else "#F59E0B" if avg >= 5 else "#EF4444"
-    label = "Excellent! 🎉" if avg >= 7 else "Good effort! Keep practicing 💪" if avg >= 5 else "Needs more practice 📚"
+    color = "var(--good)" if avg >= 7 else "var(--warn)" if avg >= 5 else "var(--bad)"
+    label = "Strong showing." if avg >= 7 else "Solid start — a few gaps to close." if avg >= 5 else "Worth another pass before the real thing."
 
     st.markdown(f"""
-        <div style='text-align:center; padding:30px 0'>
-            <h1 style='color:#e2e8f0'>Interview Complete!</h1>
-            <h2 style='color:{color}; font-size:3rem'>{avg:.1f}/10</h2>
-            <p style='color:{color}; font-size:1.2rem'>{label}</p>
+        <div style='padding:30px 0 10px;'>
+            <span class='hireiq-mark'>◆ Session complete</span>
+            <h1 style='margin:10px 0 4px; font-size:2.6rem;'>{avg:.1f} <span style='color:#9C9588; font-size:1.4rem;'>/ 10</span></h1>
+            <p style='color:{color}; font-size:1.05rem;'>{label}</p>
         </div>
     """, unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
     for col, (val, label_text, c) in zip([col1, col2, col3], [
-        (len(scores), "Questions Answered", "#F59E0B"),
-        (sum(1 for s in scores if s >= 7), "Strong Answers", "#10B981"),
-        (sum(1 for s in scores if s < 5), "Need Improvement", "#EF4444")
+        (len(scores), "Answered", "var(--ink)"),
+        (sum(1 for s in scores if s >= 7), "Strong", "var(--good)"),
+        (sum(1 for s in scores if s < 5), "Needs work", "var(--bad)")
     ]):
         with col:
             st.markdown(f"""
-                <div style='background:#1a1f2e; border:1px solid #2d3748; border-radius:12px;
-                    padding:16px; text-align:center'>
-                    <div style='font-size:1.8rem; color:{c}; font-weight:700'>{val}</div>
-                    <div style='color:#718096; font-size:0.75rem; text-transform:uppercase'>{label_text}</div>
+                <div class='stat-block'>
+                    <div class='num' style='color:{c}'>{val}</div>
+                    <div class='lab'>{label_text}</div>
                 </div>""", unsafe_allow_html=True)
 
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("## 📋 Detailed Feedback")
+    st.markdown("<div style='height:24px'></div>", unsafe_allow_html=True)
+    st.markdown("<span class='hireiq-mark'>Detailed feedback</span>", unsafe_allow_html=True)
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
     for i, (eval_data, score) in enumerate(zip(st.session_state.evaluations, scores)):
         with st.expander(f"Q{i+1}: {eval_data['question'][:80]}... — Score: {eval_data['score']}", expanded=(i == 0)):
